@@ -53,7 +53,6 @@ fn plasma(window &Window) i32:
                 io::err($"{why}\n")
                 return 1
             case pending():
-            case ok(_):
         window.present()
         frames += 1
 
