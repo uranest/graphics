@@ -178,8 +178,13 @@ The library to link is picked per system with `@if`: `GL` on Linux, `OpenGL` on 
 | [ura-math](https://github.com/ura-computing/ura-math) | 0.0.1 | C's math library | nothing |
 | **ura-graphics** | 0.0.1 | SDL2, raylib, OpenGL | nothing |
 
+## Examples
+
+This is a reusable library. It stays in [uranest](https://github.com/uranest).
+Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
+
 ---
 
 <p align="center">
-  Part of <a href="https://github.com/ura-computing/ura-lang">ura-lang</a>
+  Part of <a href="https://github.com/uranest/ura">ura</a>
 </p>
