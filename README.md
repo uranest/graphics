@@ -81,7 +81,12 @@ fn main() i32:
 ura install graphics
 ```
 
-Or put it in `ura.lock` and run bare `ura install`. System libs still come from you (`apt install libsdl2-dev`, `brew install sdl2 raylib`).
+Or put it in `ura.lock` and run bare `ura install`.
+
+```
+make          # install SDL2 and OpenGL if they are missing, any OS and arch
+make check
+```
 
 ```
 graphics@0.0.1 = uranest/graphics
