@@ -5,7 +5,7 @@
 <h1 align="center">ura-graphics</h1>
 
 <p align="center">
-  Windows, pixels and games for <a href="https://github.com/ura-computing/ura-lang">ura</a>: SDL2, raylib and OpenGL bindings.<br>
+  Windows, pixels and games for <a href="https://github.com/uranest/ura">ura</a>: SDL2, raylib and OpenGL bindings.<br>
   Open a window, fill a pixel buffer, draw shapes and text, all from ura.
 </p>
 
@@ -173,15 +173,19 @@ The library to link is picked per system with `@if`: `GL` on Linux, `OpenGL` on 
 
 | Repo | Version | What | Depends on |
 |---|---|---|---|
-| [ura-core](https://github.com/ura-computing/ura-core) | 0.0.1 | Array, String, Range, Error, Os | nothing |
-| [ura-posix](https://github.com/ura-computing/ura-posix) | 0.0.1 | the C library and the OS | ura-math |
-| [ura-math](https://github.com/ura-computing/ura-math) | 0.0.1 | C's math library | nothing |
+| [ura-core](https://github.com/uranest/core) | 0.0.1 | Array, String, Range, Error, Os | nothing |
+| [ura-posix](https://github.com/uranest/cstd) | 0.0.1 | the C library and the OS | ura-math |
+| [ura-math](https://github.com/uranest/cstd) | 0.0.1 | C's math library | nothing |
 | **ura-graphics** | 0.0.1 | SDL2, raylib, OpenGL | nothing |
 
-## Examples
+## Used by
 
-This is a reusable library. It stays in [uranest](https://github.com/uranest).
-Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
+This library stays in [uranest](https://github.com/uranest). These apps use it:
+
+- [pacman](https://github.com/mohammedhrima/pacman) — Close-up maze chase with BFS ghosts.
+- [snake](https://github.com/mohammedhrima/snake) — Grid snake with smooth cell-to-cell motion.
+- [tetris](https://github.com/mohammedhrima/tetris) — Falling blocks from a shuffled bag.
+- [raytracer](https://github.com/mohammedhrima/Raytracer) — Progressive path tracing in an SDL2 window.
 
 ---
 
