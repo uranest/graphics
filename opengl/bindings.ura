@@ -4,6 +4,7 @@
     link "OpenGL"
 @else:
     link "GL"
+@end
 
 mod OpenGL:
     // ── clearing and viewport ──

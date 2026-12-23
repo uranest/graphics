@@ -1,0 +1,35 @@
+use "../miss"
+
+struct Window:
+    handle i8[]
+    renderer i8[]
+    texture i8[]
+    width i32
+    height i32
+    open bool
+
+    pub fn create(title String, width i32, height i32) Promise<Window>:
+        return Promise::fail(graphicsMissHint("libSDL2"))
+
+    fn is_open() bool:
+        return self.open
+
+    fn close():
+        self.open = False
+
+    fn poll(event &Event) bool:
+        return False
+
+    fn draw(pixels &Pixels) Status:
+        return Status::fail(graphicsMissHint("libSDL2"))
+
+    fn present():
+        return
+
+    fn set_title(title String):
+        return
+
+operator clean(window &Window):
+    window.handle = []
+    window.renderer = []
+    window.texture = []

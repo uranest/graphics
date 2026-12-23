@@ -88,6 +88,8 @@ make          # install SDL2 and OpenGL if they are missing, any OS and arch
 make check
 ```
 
+`ura install` installs the Ura package. The C library is installed by `make` in that package folder. If the C library is missing, the package prints the full folder path and the command to copy: `make -C` followed by that path.
+
 ```
 graphics@0.0.1 = uranest/graphics
 ```

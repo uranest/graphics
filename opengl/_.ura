@@ -1,7 +1,13 @@
 use "@/core"
-use "../sdl2/bindings"
-use "./bindings"
 use "../common/color"
 use "../common/event"
-use "../sdl2/utils"
-use "./window"
+
+@if (os == "windows" and has("SDL2") and has("opengl32")) or (os == "macos" and has("SDL2") and has("OpenGL")) or (os != "windows" and os != "macos" and has("SDL2") and has("GL")):
+    use "../sdl2/bindings"
+    use "./bindings"
+    use "../sdl2/utils"
+    use "./window"
+@else:
+    use "../miss"
+    use "./missing"
+@end

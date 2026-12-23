@@ -1,0 +1,33 @@
+use "../miss"
+
+struct Window:
+    texture u32
+    width i32
+    height i32
+    open bool
+    drawing bool
+
+    pub fn create(title String, width i32, height i32) Promise<Window>:
+        return Promise::fail(graphicsMissHint("libraylib"))
+
+    fn is_open() bool:
+        return self.open
+
+    fn close():
+        self.open = False
+
+    fn poll(event &Event) bool:
+        return False
+
+    fn draw(pixels &Pixels) Status:
+        return Status::fail(graphicsMissHint("libraylib"))
+
+    fn present():
+        self.drawing = False
+
+    fn set_title(title String):
+        return
+
+operator clean(window &Window):
+    window.texture = 0
+    window.width = 0

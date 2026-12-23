@@ -100,7 +100,7 @@ struct Window:
         OpenGL::glEnd()
         if OpenGL::glGetError() != 0:
             return Status::fail("OpenGL: can't draw the pixels")
-        return Status::ok(0)
+        return Status::ok()
 
     fn present():
         SDL2::SDL_GL_SwapWindow(self.handle)

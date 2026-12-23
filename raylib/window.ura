@@ -83,7 +83,7 @@ struct Window:
         Raylib::rlVertex2f(right, 0.0f)
         Raylib::rlEnd()
         Raylib::rlSetTexture(0)
-        return Status::ok(0)
+        return Status::ok()
 
     fn present():
         self.begin()
