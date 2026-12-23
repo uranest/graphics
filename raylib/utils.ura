@@ -14,4 +14,43 @@ fn raylib_key(code i32) Key:
         case Raylib::KEY_R:         return Key::R
         case Raylib::KEY_S:         return Key::S
         case Raylib::KEY_W:         return Key::W
+        case Raylib::KEY_B:         return Key::B
+        case Raylib::KEY_C:         return Key::C
+        case Raylib::KEY_E:         return Key::E
+        case Raylib::KEY_F:         return Key::F
+        case Raylib::KEY_G:         return Key::G
+        case Raylib::KEY_H:         return Key::H
+        case Raylib::KEY_I:         return Key::I
+        case Raylib::KEY_J:         return Key::J
+        case Raylib::KEY_K:         return Key::K
+        case Raylib::KEY_L:         return Key::L
+        case Raylib::KEY_M:         return Key::M
+        case Raylib::KEY_N:         return Key::N
+        case Raylib::KEY_O:         return Key::O
+        case Raylib::KEY_Q:         return Key::Q
+        case Raylib::KEY_T:         return Key::T
+        case Raylib::KEY_U:         return Key::U
+        case Raylib::KEY_V:         return Key::V
+        case Raylib::KEY_X:         return Key::X
+        case Raylib::KEY_Y:         return Key::Y
+        case Raylib::KEY_Z:         return Key::Z
+        case Raylib::KEY_0:         return Key::NUM_0
+        case Raylib::KEY_1:         return Key::NUM_1
+        case Raylib::KEY_2:         return Key::NUM_2
+        case Raylib::KEY_3:         return Key::NUM_3
+        case Raylib::KEY_4:         return Key::NUM_4
+        case Raylib::KEY_5:         return Key::NUM_5
+        case Raylib::KEY_6:         return Key::NUM_6
+        case Raylib::KEY_7:         return Key::NUM_7
+        case Raylib::KEY_8:         return Key::NUM_8
+        case Raylib::KEY_9:         return Key::NUM_9
+        case Raylib::KEY_TAB:       return Key::TAB
+        case Raylib::KEY_ENTER:     return Key::ENTER
+        case Raylib::KEY_BACKSPACE: return Key::BACKSPACE
+        case Raylib::KEY_LEFT_CONTROL:  return Key::CTRL
+        case Raylib::KEY_RIGHT_CONTROL: return Key::CTRL
+        case Raylib::KEY_LEFT_SHIFT:    return Key::SHIFT
+        case Raylib::KEY_RIGHT_SHIFT:   return Key::SHIFT
+        case Raylib::KEY_LEFT_ALT:      return Key::ALT
+        case Raylib::KEY_RIGHT_ALT:     return Key::ALT
     return Key::UNKNOWN

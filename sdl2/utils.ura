@@ -1,5 +1,5 @@
 fn sdl_fail(call String) String:
-    reason String = String::create(SDL2::SDL_GetError())
+    reason String = String::new(SDL2::SDL_GetError())
     return $"{call}: {reason}"
 
 fn sdl_key(sym i32) Key:
@@ -18,6 +18,45 @@ fn sdl_key(sym i32) Key:
         case SDL2::SDLK_r:        return Key::R
         case SDL2::SDLK_s:        return Key::S
         case SDL2::SDLK_w:        return Key::W
+        case SDL2::SDLK_b:        return Key::B
+        case SDL2::SDLK_c:        return Key::C
+        case SDL2::SDLK_e:        return Key::E
+        case SDL2::SDLK_f:        return Key::F
+        case SDL2::SDLK_g:        return Key::G
+        case SDL2::SDLK_h:        return Key::H
+        case SDL2::SDLK_i:        return Key::I
+        case SDL2::SDLK_j:        return Key::J
+        case SDL2::SDLK_k:        return Key::K
+        case SDL2::SDLK_l:        return Key::L
+        case SDL2::SDLK_m:        return Key::M
+        case SDL2::SDLK_n:        return Key::N
+        case SDL2::SDLK_o:        return Key::O
+        case SDL2::SDLK_q:        return Key::Q
+        case SDL2::SDLK_t:        return Key::T
+        case SDL2::SDLK_u:        return Key::U
+        case SDL2::SDLK_v:        return Key::V
+        case SDL2::SDLK_x:        return Key::X
+        case SDL2::SDLK_y:        return Key::Y
+        case SDL2::SDLK_z:        return Key::Z
+        case SDL2::SDLK_0:        return Key::NUM_0
+        case SDL2::SDLK_1:        return Key::NUM_1
+        case SDL2::SDLK_2:        return Key::NUM_2
+        case SDL2::SDLK_3:        return Key::NUM_3
+        case SDL2::SDLK_4:        return Key::NUM_4
+        case SDL2::SDLK_5:        return Key::NUM_5
+        case SDL2::SDLK_6:        return Key::NUM_6
+        case SDL2::SDLK_7:        return Key::NUM_7
+        case SDL2::SDLK_8:        return Key::NUM_8
+        case SDL2::SDLK_9:        return Key::NUM_9
+        case SDL2::SDLK_TAB:      return Key::TAB
+        case SDL2::SDLK_RETURN:   return Key::ENTER
+        case SDL2::SDLK_BACKSPACE: return Key::BACKSPACE
+        case SDL2::SDLK_LCTRL:    return Key::CTRL
+        case SDL2::SDLK_RCTRL:    return Key::CTRL
+        case SDL2::SDLK_LSHIFT:   return Key::SHIFT
+        case SDL2::SDLK_RSHIFT:   return Key::SHIFT
+        case SDL2::SDLK_LALT:     return Key::ALT
+        case SDL2::SDLK_RALT:     return Key::ALT
     return Key::UNKNOWN
 
 fn sdl_poll(event &Event) bool:

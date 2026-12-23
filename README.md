@@ -121,7 +121,7 @@ Every backend gives the same types:
 |---|---|
 | `Window` | `Window::create(title, width, height)` `is_open()` `close()` `poll(&event) bool` `draw(&pixels)` `present()` `set_title(title)` |
 | `Color` | `Color::create(r, g, b, a)` (`u8` each), `packed() u32` |
-| `Event` | `kind EventKind` (`NONE` `QUIT` `KEY_DOWN` `KEY_UP`), `key Key` (`ESCAPE` `SPACE` `UP` `DOWN` `LEFT` `RIGHT` `PAGE_UP` `PAGE_DOWN` `A` `D` `P` `R` `S` `W`) |
+| `Event` | `kind EventKind` (`NONE` `QUIT` `KEY_DOWN` `KEY_UP`), `key Key`: `ESCAPE` `SPACE` `ENTER` `TAB` `BACKSPACE`, the arrows `UP` `DOWN` `LEFT` `RIGHT`, `PAGE_UP` `PAGE_DOWN`, every letter `A` to `Z`, the digits `NUM_0` to `NUM_9`, and `CTRL` `SHIFT` `ALT` (left or right). SDL repeats `KEY_DOWN` while a key is held. |
 
 | Backend | Import | Raw C bindings | Notes |
 |---|---|---|---|

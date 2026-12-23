@@ -61,7 +61,7 @@ struct Window:
             return Status::fail(sdl_fail("SDL_UpdateTexture"))
         if SDL2::SDL_RenderCopy(self.renderer, self.texture, [], []) != 0:
             return Status::fail(sdl_fail("SDL_RenderCopy"))
-        return Status::ok(0)
+        return Status::ok()
 
     fn present():
         SDL2::SDL_RenderPresent(self.renderer)
