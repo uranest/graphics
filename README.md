@@ -188,9 +188,9 @@ The library to link is picked per system with `@if`: `GL` on Linux, `OpenGL` on 
 This library stays in [uranest](https://github.com/uranest). These apps use it:
 
 - [pacman](https://github.com/mohammedhrima/ura-pacman) — Close-up maze chase with BFS ghosts.
-- [snake](https://github.com/mohammedhrima/snake) — Grid snake with smooth cell-to-cell motion.
-- [tetris](https://github.com/mohammedhrima/tetris) — Falling blocks from a shuffled bag.
-- [raytracer](https://github.com/mohammedhrima/Raytracer) — Progressive path tracing in an SDL2 window.
+- [snake](https://github.com/mohammedhrima/ura-snake) — Grid snake with smooth cell-to-cell motion.
+- [tetris](https://github.com/mohammedhrima/ura-tetris) — Falling blocks from a shuffled bag.
+- [raytracer](https://github.com/mohammedhrima/ura-raytracer) — Progressive path tracing in an SDL2 window.
 
 ---
 
