@@ -7,7 +7,7 @@ struct Window:
     open bool
     drawing bool
 
-    pub fn create(title String, width i32, height i32) Promise<Window>:
+    pub fn open(title String, width i32, height i32) Promise<Window>:
         return Promise::fail(graphicsMissHint("libraylib"))
 
     fn is_open() bool:
@@ -27,6 +27,17 @@ struct Window:
 
     fn set_title(title String):
         return
+
+operator = (left &Window, right &Window):
+    left.texture = right.texture
+    left.width = right.width
+    left.height = right.height
+    left.open = right.open
+    left.drawing = right.drawing
+    right.texture = 0
+    right.width = 0
+    right.open = False
+    right.drawing = False
 
 operator clean(window &Window):
     window.texture = 0

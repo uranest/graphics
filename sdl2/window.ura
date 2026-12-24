@@ -6,7 +6,7 @@ struct Window:
     height i32
     open bool
 
-    pub fn create(title String, width i32, height i32) Promise<Window>:
+    pub fn open(title String, width i32, height i32) Promise<Window>:
         if SDL2::SDL_Init(SDL2::SDL_INIT_VIDEO) != 0:
             return Promise::fail(sdl_fail("SDL_Init"))
         handle i8[] = SDL2::SDL_CreateWindow(
@@ -68,6 +68,27 @@ struct Window:
 
     fn set_title(title String):
         SDL2::SDL_SetWindowTitle(self.handle, title.chars())
+
+operator = (left &Window, right &Window):
+    same bool = left.handle == right.handle
+    if same:
+        return
+    if left.texture != []:
+        SDL2::SDL_DestroyTexture(left.texture)
+    if left.renderer != []:
+        SDL2::SDL_DestroyRenderer(left.renderer)
+    if left.handle != []:
+        SDL2::SDL_DestroyWindow(left.handle)
+    left.handle = right.handle
+    left.renderer = right.renderer
+    left.texture = right.texture
+    left.width = right.width
+    left.height = right.height
+    left.open = right.open
+    right.handle = []
+    right.renderer = []
+    right.texture = []
+    right.open = False
 
 operator clean(window &Window):
     if window.texture != []:

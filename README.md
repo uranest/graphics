@@ -40,9 +40,9 @@ fn plasma(window &Window) i32:
         while window.poll(&event):
             if event.kind == EventKind::KEY_DOWN and event.key == Key::ESCAPE:
                 window.close()
-        for y in Range::create(0, H):
-            for x in Range::create(0, W):
-                pixels[y * W + x] = Color::create(
+        for y in Range::new(0, H):
+            for x in Range::new(0, W):
+                pixels[y * W + x] = Color::new(
                     ((x + frames) % 256) as u8,
                     ((y + frames / 2) % 256) as u8,
                     ((x + y + frames) % 256) as u8,
@@ -60,20 +60,17 @@ fn plasma(window &Window) i32:
     return 0
 
 fn main() i32:
-    match Window::create("ura plasma", W, H):
-        case fail(why):
-            io::err($"{why}\n")
-            return 1
-        case pending():
-            return 1
-        case ok(window):
-            return plasma(&window)
-    return 0
+    window Window = match Window::open("ura plasma", W, H):
+                    case fail(why):
+                        io::fatal(why)
+                        return 1
+                    case ok(got): got
+    return plasma(&window)
 ```
 
 - Change one line to change the backend: `use "@/graphics/opengl"` or `use "@/graphics/raylib"`. The rest stays the same.
 - `Color` is 4 bytes, `r g b a` in memory: every backend takes `pixels.data` with no copy and no repacking.
-- `Window::create` returns `Promise<Window>` (`ok` / `fail` / `pending`); `operator clean` frees the window when it leaves scope.
+- `Window::open` returns `Promise<Window>` (`ok` / `fail` / `pending`); `operator clean` frees the window when it leaves scope.
 
 ## Install
 
@@ -121,8 +118,8 @@ Every backend gives the same types:
 
 | Type | API |
 |---|---|
-| `Window` | `Window::create(title, width, height)` `is_open()` `close()` `poll(&event) bool` `draw(&pixels)` `present()` `set_title(title)` |
-| `Color` | `Color::create(r, g, b, a)` (`u8` each), `packed() u32` |
+| `Window` | `Window::open(title, width, height)` `is_open()` `close()` `poll(&event) bool` `draw(&pixels)` `present()` `set_title(title)` |
+| `Color` | `Color::new(r, g, b, a)` (`u8` each), `packed() u32` |
 | `Event` | `kind EventKind` (`NONE` `QUIT` `KEY_DOWN` `KEY_UP`), `key Key`: `ESCAPE` `SPACE` `ENTER` `TAB` `BACKSPACE`, the arrows `UP` `DOWN` `LEFT` `RIGHT`, `PAGE_UP` `PAGE_DOWN`, every letter `A` to `Z`, the digits `NUM_0` to `NUM_9`, and `CTRL` `SHIFT` `ALT` (left or right). SDL repeats `KEY_DOWN` while a key is held. |
 
 | Backend | Import | Raw C bindings | Notes |

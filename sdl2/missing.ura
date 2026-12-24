@@ -8,7 +8,7 @@ struct Window:
     height i32
     open bool
 
-    pub fn create(title String, width i32, height i32) Promise<Window>:
+    pub fn open(title String, width i32, height i32) Promise<Window>:
         return Promise::fail(graphicsMissHint("libSDL2"))
 
     fn is_open() bool:
@@ -28,6 +28,18 @@ struct Window:
 
     fn set_title(title String):
         return
+
+operator = (left &Window, right &Window):
+    left.handle = right.handle
+    left.renderer = right.renderer
+    left.texture = right.texture
+    left.width = right.width
+    left.height = right.height
+    left.open = right.open
+    right.handle = []
+    right.renderer = []
+    right.texture = []
+    right.open = False
 
 operator clean(window &Window):
     window.handle = []
